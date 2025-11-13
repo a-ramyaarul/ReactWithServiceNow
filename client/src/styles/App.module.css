@@ -1,0 +1,21 @@
+.link {
+  text-decoration: none;
+  color: white;
+  padding: 0.5rem 1rem;
+  margin: 0 0.5rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  display: inline-block;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.link:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.link:active {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(0);
+}
