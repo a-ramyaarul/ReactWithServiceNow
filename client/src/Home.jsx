@@ -9,6 +9,7 @@ import {
 import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "./AuthProvider";
 import { ThemeContext } from "./ThemeContext";
+import { useSearch } from "./SearchContext";
 import axios from "axios";
 import IncidentForm from "./IncidentForm";
 import styles from "./styles/Home.module.css";
@@ -16,6 +17,7 @@ import styles from "./styles/Home.module.css";
 export default function Home() {
   const { isLogged } = useContext(AuthContext);
   const { mode } = useContext(ThemeContext);
+  const { searchQuery } = useSearch();
   const [incidents, setIncidents] = useState([]);
   const [editing, setEditing] = useState(null);
 
@@ -65,7 +67,7 @@ export default function Home() {
 
   const handleEditComplete = () => {
     setEditing(null);
-    
+
     async function refetch() {
       try {
         const incidentList = await axios.get(
@@ -79,6 +81,10 @@ export default function Home() {
     }
     refetch();
   };
+
+  const filteredIncidents = incidents.filter((inc) =>
+    inc.number.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   return (
     <>
@@ -94,7 +100,7 @@ export default function Home() {
           />
 
           <Grid container spacing={3} justifyContent="center">
-            {incidents.map((inc) => (
+            {filteredIncidents.map((inc) => (
               <Grid key={inc.sys_id} item>
                 <Card className={`${styles.card} ${styles[mode]}`}>
                   <CardContent>
