@@ -5,6 +5,8 @@ import {
   Container,
   IconButton,
   Tooltip,
+  TextField,
+  InputAdornment,
 } from "@mui/material";
 import { Link, Routes, Route, Outlet } from "react-router-dom";
 import Home from "./Home.jsx";
@@ -13,14 +15,16 @@ import NotFound from "./NotFound.jsx";
 import styles from "./styles/App.module.css";
 import { AuthContext } from "./AuthProvider.jsx";
 import { ThemeContext } from "./ThemeContext.jsx";
+import { useSearch } from "./SearchContext.jsx";
 import { useContext } from "react";
-import { DarkMode, LightMode } from "@mui/icons-material";
+import { DarkMode, LightMode, Search } from "@mui/icons-material";
 import { useTheme } from "@mui/material/styles";
 
 function App() {
   function Layout() {
     const { isLogged, logout, login } = useContext(AuthContext);
     const { mode, toggleTheme } = useContext(ThemeContext);
+    const { searchQuery, setSearchQuery } = useSearch();
     const theme = useTheme();
 
     return (
@@ -39,6 +43,42 @@ function App() {
             <Typography variant="h6" sx={{ fontWeight: "bold", minWidth: 120 }}>
               BrightSpeed
             </Typography>
+
+            {isLogged && (
+              <TextField
+                variant="outlined"
+                size="small"
+                placeholder="Search incident number..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Search sx={{ color: "inherit" }} />
+                    </InputAdornment>
+                  ),
+                }}
+                sx={{
+                  backgroundColor: "rgba(255, 255, 255, 0.1)",
+                  borderRadius: 1,
+                  "& .MuiOutlinedInput-root": {
+                    color: "inherit",
+                    "& fieldset": {
+                      borderColor: "rgba(255, 255, 255, 0.3)",
+                    },
+                    "&:hover fieldset": {
+                      borderColor: "rgba(255, 255, 255, 0.5)",
+                    },
+                    "&.Mui-focused fieldset": {
+                      borderColor: "rgba(255, 255, 255, 0.7)",
+                    },
+                  },
+                  "& .MuiInputBase-input::placeholder": {
+                    color: "rgba(255, 255, 255, 0.7)",
+                  },
+                }}
+              />
+            )}
 
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", justifyContent: "flex-end", flex: 1 }}>
               {isLogged ? (

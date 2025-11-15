@@ -6,6 +6,7 @@ import { createTheme } from '@mui/material/styles'
 import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider } from './AuthProvider.jsx'
 import ThemeProviderWrapper from "./ThemeContext.jsx";
+import { SearchProvider } from './SearchContext.jsx';
 import './styles/global.css';
 
 const theme = createTheme({
@@ -23,7 +24,9 @@ createRoot(document.getElementById('root')).render(
   <ThemeProviderWrapper>
     <BrowserRouter>
       <AuthProvider>
-        <App />
+        <SearchProvider>
+          <App />
+        </SearchProvider>
       </AuthProvider>
     </BrowserRouter>
   </ThemeProviderWrapper>
