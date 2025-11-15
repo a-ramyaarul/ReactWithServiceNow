@@ -13,13 +13,13 @@ app.use(cookieParser());
 app.use(json());
 app.use(
   cors({
-    origin: ["http://localhost:5173", "http://localhost:5174"],
+    origin: ["http://localhost:5173", "http://localhost:5174", "http://localhost:5179"],
     credentials: true,
   })
 );
 
 const REDIRECT_URI = process.env.REDIRECT_URI;
-const SN_INSTANCE = process.env.SN_INSTANCE || process.env.SN_INSTANCE; // Support both spellings
+const SN_INSTANCE = process.env.SN_INSTANCE || process.env.SN_INSTANCE; 
 const CLIENT_ID = process.env.CLIENT_ID;
 const CLIENT_SECRET = process.env.CLIENT_SECRET;
 
@@ -36,7 +36,7 @@ if (!REDIRECT_URI || !SN_INSTANCE || !CLIENT_ID || !CLIENT_SECRET) {
 const authEndpoint = `${SN_INSTANCE}/oauth_auth.do`;
 const tokenEndpoint = `${SN_INSTANCE}/oauth_token.do`;
 
-// Helper function to refresh token if 401/403
+
 async function refreshTokenIfNeeded(sid, session, statusCode) {
   if ((statusCode === 401 || statusCode === 403) && session.refresh_token) {
     try {
@@ -147,7 +147,7 @@ app.get("/auth/logout", (req, res) => {
   res.json({ ok: true });
 });
 
-// Debug endpoint to check session state
+
 app.get("/api/debug", (req, res) => {
   const sid = req.cookies.sid;
   const session = tokenStore.get(sid);
@@ -158,7 +158,7 @@ app.get("/api/debug", (req, res) => {
     hasRefreshToken: !!session?.refresh_token,
     tokenExpiry: session?.obtained_at ? new Date(session.obtained_at + (session.expires_in * 1000)) : "unknown",
     sn_instance: SN_INSTANCE,
-    cors_origin: ["http://localhost:5173", "http://localhost:5174"],
+    cors_origin: ["http://localhost:5173", "http://localhost:5174", "http://localhost:5179"],
   });
 });
 
@@ -241,7 +241,7 @@ app.post("/api/incidents", async (req, res) => {
 
   const { impact, urgency, short_description } = req.body;
 
-  // Validate input
+
   if (!impact || !urgency || !short_description) {
     return res.status(400).json({ error: "All fields (impact, urgency, short_description) are required" });
   }
@@ -262,7 +262,7 @@ app.post("/api/incidents", async (req, res) => {
       result: r.data.result,
     });
   } catch (e) {
-    // Try to refresh token and retry
+    
     if ((e.response?.status === 401 || e.response?.status === 403) && session.refresh_token) {
       const refreshed = await refreshTokenIfNeeded(sid, session, e.response?.status);
       if (refreshed) {
@@ -294,7 +294,6 @@ app.post("/api/incidents", async (req, res) => {
   }
 });
 
-// ✏️ UPDATE (Edit) an existing Incident
 app.put("/api/incidents/:sys_id", async (req, res) => {
   const sid = req.cookies.sid;
   let session = tokenStore.get(sid);
@@ -304,7 +303,7 @@ app.put("/api/incidents/:sys_id", async (req, res) => {
   const { sys_id } = req.params;
   const { impact, urgency, short_description } = req.body;
 
-  // Validate input
+ 
   if (!impact || !urgency || !short_description) {
     return res.status(400).json({ error: "All fields (impact, urgency, short_description) are required" });
   }
@@ -325,7 +324,7 @@ app.put("/api/incidents/:sys_id", async (req, res) => {
       result: r.data.result,
     });
   } catch (e) {
-    // Try to refresh token and retry
+   
     if ((e.response?.status === 401 || e.response?.status === 403) && session.refresh_token) {
       const refreshed = await refreshTokenIfNeeded(sid, session, e.response?.status);
       if (refreshed) {

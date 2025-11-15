@@ -4,21 +4,69 @@
   margin: 0 auto;
   margin-top: 80px;
   text-align: center;
-  color: #222;
   font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(199, 24, 202, 0.864);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  color: #ffffff;
 }
 
 .title {
-  font-weight: bold;
-  color: #8f918f;
   font-size: 34px;
   font-weight: 600;
   margin-bottom: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+.title.light {
+  color: #333333;
+}
+
+.title.dark {
+  color: #ffffff;
 }
 
 .text {
-  font-weight: bold;
-  color: #8f918f;
   font-size: 20px;
-  
+  font-weight: 400;
+  transition: color 0.3s ease;
+}
+
+.text.light {
+  color: #555555;
+}
+
+.text.dark {
+  color: #cccccc;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+    margin-top: 60px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .text {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0.5rem;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .text {
+    font-size: 16px;
+  }
 }

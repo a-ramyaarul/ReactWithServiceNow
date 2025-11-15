@@ -6,6 +6,7 @@ import { createTheme } from '@mui/material/styles'
 import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider } from './AuthProvider.jsx'
 import ThemeProviderWrapper from "./ThemeContext.jsx";
+import './styles/global.css';
 
 const theme = createTheme({
   palette: {

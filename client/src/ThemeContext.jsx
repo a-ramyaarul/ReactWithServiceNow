@@ -16,12 +16,66 @@ export default function ThemeProviderWrapper({ children }) {
       createTheme({
         palette: {
           mode,
-          primary: { main: "#6e6c6dff" },
-          secondary: { main: "#827d80ff" },
+          primary: { main: "rgba(199, 24, 202, 0.864)" },
+          secondary: { main: "#9c27b0" },
+          background: {
+            default: mode === "light" ? "rgba(255, 255, 255, 0.1)" : "#000000",
+            paper: mode === "light" ? "rgba(255, 255, 255, 0.2)" : "rgba(255, 255, 255, 0.1)",
+          },
+          text: {
+            primary: "#ffffff",
+            secondary: "#f0f0f0",
+          },
+        },
+        typography: {
+          fontFamily: "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial",
+        },
+        components: {
+          MuiAppBar: {
+            styleOverrides: {
+              root: {
+                backgroundColor: mode === "light" ? "rgba(255, 255, 255, 0.1)" : "rgba(255, 255, 255, 0.1)",
+                backdropFilter: "blur(10px)",
+                borderBottom: mode === "light" ? "1px solid #ffffff" : "1px solid rgba(199, 24, 202, 0.864)",
+                boxShadow: "0 8px 32px rgba(0, 0, 0, 0.3)",
+              },
+            },
+          },
+          MuiPaper: {
+            styleOverrides: {
+              root: {
+                backgroundColor: mode === "light" ? "rgba(255, 255, 255, 0.1)" : "rgba(255, 255, 255, 0.1)",
+                backdropFilter: "blur(10px)",
+                border: mode === "light" ? "1px solid #ffffff" : "1px solid rgba(199, 24, 202, 0.864)",
+                boxShadow: "0 8px 32px rgba(0, 0, 0, 0.3)",
+              },
+            },
+          },
+          MuiCard: {
+            styleOverrides: {
+              root: {
+                backgroundColor: mode === "light" ? "rgba(255, 255, 255, 0.1)" : "rgba(255, 255, 255, 0.1)",
+                backdropFilter: "blur(10px)",
+                border: mode === "light" ? "1px solid #ffffff" : "1px solid rgba(199, 24, 202, 0.864)",
+                boxShadow: "0 8px 32px rgba(0, 0, 0, 0.3)",
+              },
+            },
+          },
         },
       }),
     [mode]
   );
+
+  
+  const bodyStyles = {
+    '--bg': mode === 'light' ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' : '#000000',
+  };
+
+  if (typeof document !== 'undefined') {
+    Object.entries(bodyStyles).forEach(([key, value]) => {
+      document.body.style.setProperty(key, value);
+    });
+  }
 
   return (
     <ThemeContext.Provider value={{ mode, toggleTheme }}>
